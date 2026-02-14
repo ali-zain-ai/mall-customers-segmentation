@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Customer Segmentation AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Customer Segmentation AI</h1>
+        <p>Enter customer details to identify the segment</p>
+
+        <form method="POST">
+            <input type="number" name="income" placeholder="Annual Income ($)" required>
+            <input type="number" name="score" placeholder="Spending Score (1–100)" required>
+
+            <button type="submit">Predict Segment</button>
+        </form>
+
+        {% if segment is not none %}
+        <div class="result">
+            <h2>Predicted Segment</h2>
+            <span>Cluster {{ segment }}</span>
+        </div>
+        {% endif %}
+    </div>
+
+</body>
+
+</html>
